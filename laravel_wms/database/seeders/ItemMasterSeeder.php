@@ -1,0 +1,138 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use App\Models\WMS\WmItemMaster;
+
+class ItemMasterSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $items = [
+            [
+                'warehouse_id' => 1,
+                'itemcode' => 'ITM001',
+                'referencecode' => 'REF001',
+                'description' => 'Laptop Computer - Dell Inspiron 15',
+                'shortdesc' => 'Dell Laptop',
+                'type' => 'ELECTRONICS',
+                'handlingunit' => 'BOX',
+                'abccode' => 'F',
+                'unitcost' => 45000,
+                'safestocklevel' => 10,
+                'shelflife' => 1094,
+                'shelflifeunit' => 'D',
+                'salvagedays' => 30,
+                'stockrestriction' => 'M',
+                'lotformat' => 'MMDDYYYY',
+                'lotformatdate' => 'M',
+                'eachuom' => 'PCS',
+                'eachqtyperhandlingunit' => 1,
+                'unitcontentqty' => 1,
+                'unitvolume' => 1,
+                'unitweight' => 1,
+                'minreplenishmentlvl' => 1,
+                'maxreplenishmentqty' => 100,
+                'isbatchmanaged' => 1,
+                'status' => 'A',
+                'createdby' => 'system',
+                'created_at' => now(),
+            ],
+            [
+                'warehouse_id' => 1,
+                'itemcode' => 'ITM002',
+                'referencecode' => 'REF002',
+                'description' => 'Office Chair - Ergonomic Design',
+                'shortdesc' => 'Office Chair',
+                'type' => 'FURNITURE',
+                'handlingunit' => 'PCS',
+                'abccode' => 'F',
+                'unitcost' => 8500,
+                'safestocklevel' => 20,
+                'shelflife' => 60,
+                'shelflifeunit' => 'D',
+                'salvagedays' => 0,
+                'stockrestriction' => 'M',
+                'lotformat' => 'MMDDYYYY',
+                'lotformatdate' => 'M',
+                'eachuom' => 'PCS',
+                'eachqtyperhandlingunit' => 1,
+                'unitcontentqty' => 1,
+                'unitvolume' => 1,
+                'unitweight' => 1,
+                'minreplenishmentlvl' => 1,
+                'maxreplenishmentqty' => 100,
+                'isbatchmanaged' => 1,
+                'status' => 'A',
+                'createdby' => 'system',
+                'created_at' => now(),
+            ],
+            [
+                'warehouse_id' => 2,
+                'itemcode' => 'ITM003',
+                'referencecode' => 'REF003',
+                'description' => 'TUNA PANGA',
+                'shortdesc' => 'TP',
+                'type' => 'STATIONERY',
+                'handlingunit' => 'KG',
+                'abccode' => 'F',
+                'unitcost' => 850,
+                'safestocklevel' => 50,
+                'shelflife' => 60,
+                'shelflifeunit' => 'D',
+                'salvagedays' => 0,
+                'stockrestriction' => 'M',
+                'lotformat' => 'MMDDYYYY',
+                'lotformatdate' => 'M',
+                'eachuom' => 'KG',
+                'eachqtyperhandlingunit' => 1,
+                'unitcontentqty' => 1,
+                'unitvolume' => 1,
+                'unitweight' => 10,
+                'minreplenishmentlvl' => 1,
+                'maxreplenishmentqty' => 100,
+                'isbatchmanaged' => 1,
+                'status' => 'A',
+                'createdby' => 'system',
+                'created_at' => now(),
+            ],
+            [
+                'warehouse_id' => 2,
+                'itemcode' => 'ITM004',
+                'referencecode' => 'REF004',
+                'description' => 'TENDER',
+                'shortdesc' => 'USB 32GB',
+                'type' => '',
+                'handlingunit' => 'KG',
+                'abccode' => 'F',
+                'unitcost' => 850,
+                'safestocklevel' => 50,
+                'shelflife' => 60,
+                'shelflifeunit' => 'D',
+                'salvagedays' => 0,
+                'stockrestriction' => 'M',
+                'lotformat' => 'MMDDYYYY',
+                'lotformatdate' => 'M',
+                'eachuom' => 'KL',
+                'eachqtyperhandlingunit' => 1,
+                'unitcontentqty' => 1,
+                'unitvolume' => 1,
+                'unitweight' => 10,
+                'minreplenishmentlvl' => 1,
+                'maxreplenishmentqty' => 100,
+                'isbatchmanaged' => 1,
+                'status' => 'A',
+                'createdby' => 'system',
+                'created_at' => now(),
+            ],
+        ];
+
+        foreach ($items as $item) {
+            WmItemMaster::create($item);
+        }
+    }
+}

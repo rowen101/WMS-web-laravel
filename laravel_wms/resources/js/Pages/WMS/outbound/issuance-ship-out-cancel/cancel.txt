@@ -1,0 +1,263 @@
+Private Sub SaveRecord()
+    Dim loadingForm As New frmLoading()
+    loadingForm.Show()
+    loadingForm.UpdateProgress(0, "Starting save process...")
+    Application.DoEvents()
+
+    Dim movement_id As Integer = 0
+    Dim successCount As Integer = 0
+    Dim errorCount As Integer = 0
+    Dim totalRows As Integer = dglistitem.Rows.Count
+    Dim processedRows As Integer = 0
+
+    Try
+        If totalRows = 0 Then
+            loadingForm.UpdateProgress(100, "No items found!")
+            MessageBox.Show("No items to process.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information)
+            Exit Sub
+        End If
+        loadingForm.UpdateProgress(10, "Preparing database connection...")
+        ' Open the connection once, outside the loop
+        Using connection As New SqlConnection(cnString)
+            connection.Open()
+
+            loadingForm.UpdateProgress(15, "Getting shipping location...")
+            Dim location_Id As Integer = 0
+            Using con As New SqlConnection(cnString)
+                Dim com As New SqlCommand("SELECT TOP 1 id FROM wm_location WHERE warehouse_id = @warehouse_id AND locationtype = 'SHIPPING'", con)
+                com.Parameters.AddWithValue("@warehouse_id", currWarehouse.WAREHOUSE_ID)
+
+                con.Open()
+                Dim reader As SqlDataReader = com.ExecuteReader()
+                If reader.Read() Then
+                    location_Id = Convert.ToInt32(reader("id"))
+                End If
+            End Using
+
+            If location_Id = 0 Then
+                loadingForm.UpdateProgress(100, "Shipping location not found!")
+                MessageBox.Show("Shipping location not configured.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                Exit Sub
+            End If
+
+            For Each row As DataGridViewRow In dglistitem.Rows
+
+                processedRows += 1
+                Dim progressPercentage As Integer = 15 + CInt((processedRows / totalRows) * 80)
+                loadingForm.UpdateProgress(progressPercentage, $"Processing item {processedRows} of {totalRows}...")
+                Application.DoEvents()
+
+                Dim selectcheck As Boolean = Convert.ToBoolean(row.Cells("colIsSelect").Value)
+                movement_id = If(Not IsDBNull(row.Cells("columnMid").Value), Convert.ToInt32(row.Cells("columnMid").Value), 0)
+                Dim itemmaster_id As Integer = GetItemmasterid(connection, row.Cells("ItemCode").Value.ToString())
+                Dim labelno_id As Integer = GetLabelId(connection, row.Cells("collabelno").Value.ToString())
+                If selectcheck Then
+
+                    ' Retrieve current movement details
+                    loadingForm.UpdateProgress(progressPercentage, $"Getting movement details...")
+
+                    Dim moveqty As Integer = 0
+                    Dim inventory_id As Integer = 0
+                    Dim issuance_detail_id As Integer = 0
+                    Dim processingtype As String = ""
+                    Dim move_locationid As Integer = 0
+                    Using selectCommand As New SqlCommand("SELECT moveqty, inventory_id, issuancedetail_id,processingtype,locationto_id FROM wm_movement WHERE id = @id AND warehouse_id = @warehouse_id", connection)
+                        selectCommand.Parameters.AddWithValue("@id", movement_id)
+                        selectCommand.Parameters.AddWithValue("@warehouse_id", currWarehouse.WAREHOUSE_ID)
+                        Using reader As SqlDataReader = selectCommand.ExecuteReader()
+                            If reader.Read() Then
+                                moveqty = Convert.ToInt32(reader("moveqty"))
+                                inventory_id = Convert.ToInt32(reader("inventory_id"))
+                                issuance_detail_id = Convert.ToInt32(reader("issuancedetail_id"))
+                                processingtype = reader("processingtype")
+                                move_locationid = Convert.ToInt32(reader("locationto_id"))
+                            End If
+                        End Using
+                    End Using
+
+                    ' Retrieve current inventory quantity
+
+                    loadingForm.UpdateProgress(progressPercentage, $"Getting inventory details...")
+
+                    Dim inventoryQuantity As Integer = 0
+                    Dim locationid As Integer = 0
+                    Dim issuancedetailid As Integer = 0
+                    Dim itemmasterid As Integer = 0
+                    Dim lastmovementid As Integer = 0
+                    Dim invtlocation As Integer = 0
+                    Dim uom As String = ""
+
+
+                    Dim idlabel As Integer = 0
+                    Using inventoryCommand As New SqlCommand("SELECT quantity, location_id FROM wm_inventory WHERE id = @inventory_id", connection)
+                        inventoryCommand.Parameters.AddWithValue("@inventory_id", inventory_id)
+                        'inventoryQuantity = Convert.ToInt32(inventoryCommand.ExecuteScalar())
+                        Using reader As SqlDataReader = inventoryCommand.ExecuteReader()
+                            If reader.Read() Then
+                                inventoryQuantity = Convert.ToInt32(reader("quantity"))
+                                invtlocation = Convert.ToInt32(reader("location_id"))
+                            End If
+                        End Using
+                    End Using
+
+                    'inserst new label
+
+                    loadingForm.UpdateProgress(progressPercentage, $"Creating label...")
+
+                    Using insertmovementcommand As New SqlCommand("insert into wm_label (warehouse_id, lastmovement_id, labelno, referenceno,labeltype,
+                remarks,islock,isvirtual,printcount,issysdefault,printerId,createdby,createdate) values
+                 (@warehouse_id, 0, @labelno, @labelno,@labeltype,@remarks,0,1,0,1,0,@createdby,@createdate)SELECT SCOPE_IDENTITY();", connection)
+
+                        insertmovementcommand.Parameters.AddWithValue("@warehouse_id", currWarehouse.WAREHOUSE_ID)
+                        insertmovementcommand.Parameters.AddWithValue("@labelno", "SXINV" + location_Id)
+                        insertmovementcommand.Parameters.AddWithValue("@labeltype", "GI")
+                        insertmovementcommand.Parameters.AddWithValue("@remarks", "Auto created")
+                        insertmovementcommand.Parameters.AddWithValue("@createdby", CurrUser.USER_NAME)
+                        insertmovementcommand.Parameters.AddWithValue("@createdate", Date.Today)
+                        idlabel = Convert.ToInt32(insertmovementcommand.ExecuteScalar())
+
+                    End Using
+
+                    If inventoryQuantity <> moveqty Then
+                        'Insert New Row With quantity - moveqty
+                        loadingForm.UpdateProgress(progressPercentage, $"Creating new inventory record...")
+
+                        Dim newQuantity As Integer = inventoryQuantity - moveqty
+                        Using insertCommand As New SqlCommand("INSERT INTO wm_inventory (warehouse_id,location_id,label_id,receiptdetail_id,issuancedetail_id,itemmaster_id,lastmovement_id, quantity,quantityuom,
+                prioritydate,expirydate,manufacturingdate,lotnum,recordsource,status,quantityposted,createdby,createdate) VALUES
+                    (@warehouse_id, @location_Id,@label_id,0,@issuancedetail_id,@itemmaster_id,@lastmovement_id, @quantity,@quantityuom,@prioritydate,@expirydate,@manufacturingdate,@lotnum,
+                @recordsource,@status,@quantityposted,@createdby,@createdate)", connection)
+                            insertCommand.Parameters.AddWithValue("@warehouse_id", currWarehouse.WAREHOUSE_ID)
+                            insertCommand.Parameters.AddWithValue("@location_Id", location_Id)
+                            insertCommand.Parameters.AddWithValue("@label_id", idlabel)
+                            insertCommand.Parameters.AddWithValue("@issuancedetail_id", issuance_detail_id)
+                            insertCommand.Parameters.AddWithValue("@itemmaster_id", itemmaster_id)
+                            insertCommand.Parameters.AddWithValue("@lastmovement_id", movement_id)
+                            insertCommand.Parameters.AddWithValue("@quantity", moveqty)
+                            insertCommand.Parameters.AddWithValue("@quantityuom", row.Cells("ItemCode").Value.ToString())
+                            insertCommand.Parameters.AddWithValue("@prioritydate", row.Cells("colexpirydate").Value.ToString())
+                            insertCommand.Parameters.AddWithValue("@expirydate", row.Cells("colexpirydate").Value.ToString())
+                            insertCommand.Parameters.AddWithValue("@manufacturingdate", row.Cells("colmanufacturingdate").Value.ToString())
+                            insertCommand.Parameters.AddWithValue("@lotnum", row.Cells("collotnum").Value.ToString())
+                            insertCommand.Parameters.AddWithValue("@recordsource", "0")
+                            insertCommand.Parameters.AddWithValue("@status", "G")
+                            insertCommand.Parameters.AddWithValue("@quantityposted", 0)
+                            insertCommand.Parameters.AddWithValue("@createdby", CurrUser.USER_NAME)
+                            insertCommand.Parameters.AddWithValue("@createdate", Date.Today)
+                            insertCommand.ExecuteNonQuery()
+                        End Using
+                        'update the existing invetory
+                        loadingForm.UpdateProgress(progressPercentage, $"Updating inventory...")
+
+                        Using updateCommand As New SqlCommand("UPDATE wm_inventory SET quantity = @quantity WHERE id = @inventory_id", connection)
+                            updateCommand.Parameters.AddWithValue("@quantity", newQuantity)
+                            updateCommand.Parameters.AddWithValue("@inventory_id", inventory_id)
+                            updateCommand.ExecuteNonQuery()
+                        End Using
+
+                    Else
+                        ' Update the inventory quantity if equal
+
+                        loadingForm.UpdateProgress(progressPercentage, $"Updating inventory...")
+                        Using updateCommand As New SqlCommand("UPDATE wm_inventory SET issuancedetail_id = @issuancedetail_id,label_id = @label_id,quantity = @quantity,location_id = @location_Id WHERE id = @inventory_id", connection)
+                            updateCommand.Parameters.AddWithValue("@quantity", moveqty)
+                            updateCommand.Parameters.AddWithValue("@inventory_id", inventory_id)
+                            updateCommand.Parameters.AddWithValue("@location_Id", location_Id)
+                            updateCommand.Parameters.AddWithValue("@label_id", idlabel)
+                            updateCommand.Parameters.AddWithValue("@issuancedetail_id", issuance_detail_id)
+                            updateCommand.ExecuteNonQuery()
+                        End Using
+                        'MsgBox($"inventory update {idlabel}")
+                    End If
+
+                    'insert into wm_movementhistory
+                    loadingForm.UpdateProgress(progressPercentage, $"Recording movement history...")
+
+                    Using insertmovementcommand As New SqlCommand("
+        INSERT INTO wm_movementhistory
+        (movement_id, warehouse_id, inventory_id, inventoryfrom_id, receiptdetail_id, issuancedetail_id, picklist_id,
+        transaction_id, itemmaster_id, locationfrom_id, locationto_id, labelfrom_id, labelto_id, labelnofrom, movementcode,
+        moveqty, moveuom, moveqtyconfirmed, lotnum, lotnumconfirmed, expirydate, manufacturingdate, moveupdatetime,
+        movedowndatetime, movedby, inventorystatus, status, processingtype, movementcreatedate, movementcreatedby,
+        createdby, createdate)
+        VALUES
+        (@movement_id, @warehouse_id, @inventory_id, @inventoryfrom_id, @receiptdetail_id, @issuancedetail_id,
+        @picklist_id, @transaction_id, @itemmaster_id, @locationfrom_id, @locationto_id, @labelfrom_id, @labelto_id,
+        @labelnofrom, @movementcode, @moveqty, @moveuom, @moveqtyconfirmed, @lotnum, @lotnumconfirmed, @expirydate,
+        @manufacturingdate, @moveupdatetime, @movedowndatetime, @movedby, @inventorystatus, @status, @processingtype,
+        @movementcreatedate, @movementcreatedby, @createdby, @createdate)", connection)
+
+                        ' Helper method to truncate values
+                        Dim Truncate As Func(Of String, Integer, String) = Function(value, maxLength)
+                                                                               If value Is Nothing Then Return String.Empty
+                                                                               Return If(value.Length > maxLength, value.Substring(0, maxLength), value)
+                                                                           End Function
+
+                        ' Add parameters with validation and truncation
+                        insertmovementcommand.Parameters.AddWithValue("@movement_id", movement_id)
+                        insertmovementcommand.Parameters.AddWithValue("@warehouse_id", currWarehouse.WAREHOUSE_ID)
+                        insertmovementcommand.Parameters.AddWithValue("@inventory_id", inventory_id)
+                        insertmovementcommand.Parameters.AddWithValue("@inventoryfrom_id", 0)
+                        insertmovementcommand.Parameters.AddWithValue("@receiptdetail_id", 0)
+                        insertmovementcommand.Parameters.AddWithValue("@issuancedetail_id", issuance_detail_id)
+                        insertmovementcommand.Parameters.AddWithValue("@transaction_id", 0)
+                        insertmovementcommand.Parameters.AddWithValue("@itemmaster_id", itemmaster_id)
+                        insertmovementcommand.Parameters.AddWithValue("@locationfrom_id", Convert.ToInt32(invtlocation))
+                        insertmovementcommand.Parameters.AddWithValue("@locationto_id", Convert.ToInt32(move_locationid))
+                        insertmovementcommand.Parameters.AddWithValue("@labelfrom_id", Convert.ToInt32(labelno_id))
+                        insertmovementcommand.Parameters.AddWithValue("@labelto_id", idlabel)
+                        insertmovementcommand.Parameters.AddWithValue("@labelnofrom", Truncate(row.Cells("collabelno").Value.ToString(), 50))
+                        insertmovementcommand.Parameters.AddWithValue("@movementcode", Truncate("SI", 20))
+                        insertmovementcommand.Parameters.AddWithValue("@moveqty", moveqty)
+                        insertmovementcommand.Parameters.AddWithValue("@moveuom", Truncate(row.Cells("UOM").Value.ToString(), 20))
+                        insertmovementcommand.Parameters.AddWithValue("@moveqtyconfirmed", moveqty)
+                        insertmovementcommand.Parameters.AddWithValue("@lotnum", Truncate(row.Cells("collotnum").Value.ToString(), 20))
+                        insertmovementcommand.Parameters.AddWithValue("@lotnumconfirmed", Truncate(row.Cells("collotnum").Value.ToString(), 20))
+                        insertmovementcommand.Parameters.AddWithValue("@expirydate", row.Cells("colexpirydate").Value)
+                        insertmovementcommand.Parameters.AddWithValue("@manufacturingdate", row.Cells("colmanufacturingdate").Value)
+                        insertmovementcommand.Parameters.AddWithValue("@moveupdatetime", DateTime.Now)
+                        insertmovementcommand.Parameters.AddWithValue("@movedowndatetime", DateTime.Now)
+                        insertmovementcommand.Parameters.AddWithValue("@movedby", Truncate(CurrUser.USER_NAME, 50))
+                        insertmovementcommand.Parameters.AddWithValue("@inventorystatus", Convert.ToChar(row.Cells("colinventory_status").Value.ToString())) ' Adjust status if needed
+                        insertmovementcommand.Parameters.AddWithValue("@status", Truncate("C", 1))
+                        insertmovementcommand.Parameters.AddWithValue("@processingtype", Truncate(processingtype + "-PC", 10))
+                        insertmovementcommand.Parameters.AddWithValue("@movementcreatedate", DateTime.Now)
+                        insertmovementcommand.Parameters.AddWithValue("@movementcreatedby", Truncate(CurrUser.USER_NAME, 20))
+                        insertmovementcommand.Parameters.AddWithValue("@createdby", Truncate(CurrUser.USER_NAME, 20))
+                        insertmovementcommand.Parameters.AddWithValue("@createdate", DateTime.Now)
+
+                        ' Execute the command
+                        insertmovementcommand.ExecuteNonQuery()
+                    End Using
+
+
+
+                    ' update issuance header status where issuance
+
+                    loadingForm.UpdateProgress(progressPercentage, $"Updating issuance header...")
+
+                    Using insertmovementcommand As New SqlCommand("update wm_issuanceheader set status='C' where issuanceno = @issuanceno", connection)
+                        insertmovementcommand.Parameters.AddWithValue("@issuanceno", __txtissuanceno.Text)
+                        insertmovementcommand.ExecuteNonQuery()
+                    End Using
+                    successCount += 1
+                End If
+            Next
+            loadingForm.UpdateProgress(95, "Logging audit trail...")
+            Dim audit As New AuditTrail(cnString)
+            loadingForm.UpdateProgress(100, "Process completed!")
+            Threading.Thread.Sleep(500) ' Let user see completion
+        End Using
+
+
+
+    Catch ex As Exception
+        loadingForm.UpdateProgress(100, "Error occurred!")
+        MessageBox.Show($"Error: {ex.Message}{vbNewLine}Stack Trace: {ex.StackTrace}", "Save Record", MessageBoxButtons.OK, MessageBoxIcon.Exclamation)
+    Finally
+        If loadingForm.Visible Then
+            loadingForm.Close()
+        End If
+        loadingForm.Dispose()
+    End Try
+End Sub

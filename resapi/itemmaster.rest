@@ -1,0 +1,12 @@
+@baseUrl = http://192.168.1.6:8001/api
+@token = 15|KPs1I82KpIGRf0epOYUHYIz0Mlu8feBgvClLiOPmceba73ce
+
+
+### 1. Search Item
+GET {{baseUrl}}/items/case-replenishment
+Authorization: Bearer {{token}}
+
+### 2. Get Item Details
+GET {{baseUrl}}/inventory/ItemInventory?query=ITM001
+Authorization: Bearer {{token}}
+

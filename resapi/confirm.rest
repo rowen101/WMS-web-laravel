@@ -1,0 +1,7 @@
+@baseUrl = http://192.168.1.6:8001/api
+@token = 1|3bW8XWl46DEXOdv3vUcAWfssyUJLLywi8523Vzej5a3ec672
+
+### 1. Search Item
+GET {{baseUrl}}/movement/stock-transfer
+Authorization: Bearer {{token}}
+Content-Type: application/json

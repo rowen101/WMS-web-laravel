@@ -1,0 +1,225 @@
+// Dark Mode CSS Variables and Styles for WMS
+// This file contains all dark mode specific styles and CSS variables
+
+:root {
+  // Light theme variables (default)
+  --wms-bg-primary: #F4F6F8;
+  --wms-bg-secondary: #FFFFFF;
+  --wms-bg-surface: #FFFFFF;
+  --wms-bg-card: #F7F9F9;
+  --wms-bg-hover: #F3F4F6;
+
+  --wms-text-primary: #1A1A1A;
+  --wms-text-secondary: #6B7280;
+  --wms-text-muted: #9CA3AF;
+
+  --wms-border-color: #E5E7EB;
+  --wms-border-light: #F3F4F6;
+  --wms-divider: #E5E7EB;
+
+  --wms-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --wms-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --wms-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+  --wms-accent-primary: #1976D2;
+  --wms-accent-success: #228200;
+  --wms-accent-warning: #FFD43A;
+  --wms-accent-danger: #E42222;
+  --wms-accent-info: #158DE3;
+}
+
+// Dark theme variables - Modern deep dark theme
+[data-theme="dark"] {
+  --wms-bg-primary: #1D222B;
+  --wms-bg-secondary: #212631;
+  --wms-bg-surface: #161616;
+  --wms-bg-card: #1D222B;
+  --wms-bg-hover: #1F1F1F;
+
+  --wms-text-primary: #FFFFFF;
+  --wms-text-secondary: #A1A1AA;
+  --wms-text-muted: #71717A;
+
+  --wms-border-color: #333333;
+  --wms-border-light: #333333;
+  --wms-divider: #2A2A2A;
+
+  --wms-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.8);
+  --wms-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6);
+  --wms-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7);
+
+  --wms-accent-primary: #4F46E5;
+  --wms-accent-success: #059669;
+  --wms-accent-warning: #D97706;
+  --wms-accent-danger: #DC2626;
+  --wms-accent-info: #0EA5E9;
+}
+
+// Dark mode specific component styles
+[data-theme="dark"] {
+  // Body and html
+  body {
+    background-color: var(--wms-bg-primary);
+    color: var(--wms-text-primary);
+  }
+
+  // Custom WMS components
+  .wms-logo {
+    .logo-title {
+      color: var(--wms-accent-primary) !important;
+    }
+
+    .logo-subtitle {
+      color: var(--wms-text-secondary) !important;
+    }
+  }
+
+  // Slide panels
+  .slide-panel {
+    background-color: var(--wms-bg-card) !important;
+    border-color: var(--wms-border-color) !important;
+  }
+
+  .slide-panel-handle {
+    background-color: var(--wms-bg-card) !important;
+  }
+
+  // Background utility classes
+  .bg-white,
+  .bg-gray-50,
+  .bg-gray-100,
+  .bg-gray-200,
+  .bg-gray-800,
+  .bg-gray-900 {
+    background-color: var(--wms-bg-secondary) !important;
+  }
+
+  .bg-backgroundSecondary {
+    background-color: var(--wms-bg-secondary) !important;
+  }
+
+  .bg-backgroundPrimary {
+    background-color: var(--wms-bg-primary) !important;
+  }
+
+  // Dashboard and content text
+  .dashboard-title,
+  .page-title,
+  .section-title {
+    color: var(--wms-text-primary) !important;
+  }
+
+  // Border utility classes
+  .border {
+    border-color: var(--wms-border-color) !important;
+  }
+
+  .border-t,
+  .border-b,
+  .border-l,
+  .border-r {
+    border-color: var(--wms-border-color) !important;
+  }
+
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-gray-600 {
+    color: var(--wms-text-primary) !important;
+  }
+
+  .text-gray-500,
+  .text-gray-400,
+  .text-gray-300 {
+    color: var(--wms-text-secondary) !important;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"],
+  input[type="url"],
+  input[type="tel"],
+  textarea,
+  select,
+  .form-input,
+  .form-select {
+    background-color: #1D222B !important;
+    color: var(--wms-text-primary) !important;
+    border-color: #2A2F3A !important;
+    border-radius: 6px !important;
+  }
+
+  /* Specific Select Styling (Arrow) */
+  select,
+  .form-select {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 16px 12px !important;
+    padding-right: 2.5rem !important;
+  }
+
+  /* Vuestic UI Overrides */
+  .va-select .va-select__toggle,
+  .va-input .va-input__container,
+  .va-input-wrapper__field {
+    background-color: #1D222B !important;
+    background: #1D222B !important;
+    border-color: #2A2F3A !important;
+    border-radius: 6px !important;
+  }
+
+  .va-select .va-input-wrapper__text,
+  .va-input .va-input-wrapper__text {
+    color: var(--wms-text-primary) !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--wms-text-secondary) !important;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"],
+  .form-checkbox,
+  .form-radio {
+    background-color: #1D222B !important;
+    border-color: #2A2F3A !important;
+  }
+
+
+}
+
+// Smooth transitions for theme switching
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+// Dark mode scrollbar styling
+[data-theme="dark"] {
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--wms-bg-surface);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--wms-border-color);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--wms-border-light);
+  }
+}

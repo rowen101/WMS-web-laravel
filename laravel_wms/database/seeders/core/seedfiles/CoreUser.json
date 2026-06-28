@@ -1,0 +1,40 @@
+﻿[
+    {
+        "id": 1,
+        "uuid": null,
+        "branch_id": 1,
+        "name": "System",
+        "email": "superadmin@safexpress.com",
+        "emailVerifiedAt": "2022-10-26 20:37:30",
+        "userType": "admin",
+        "member_role": 1,
+        "firstName": "System",
+        "lastName": "Administrator",
+        "google_id": null,
+        "photo": null,
+        "language": "EN",
+        "status": "A",
+        "warehouse_id": 1,
+        "tenure": 365,
+        "createdBy": null
+    },
+    {
+        "id": 2,
+        "uuid": null,
+        "branch_id": 1,
+        "name": "rowen",
+        "email": "growen@live.com",
+        "emailVerifiedAt": "2022-10-26 20:37:30",
+        "userType": "admin",
+        "member_role": 1,
+        "firstName": "Rowen",
+        "lastName": "Gonzales",
+        "google_id": null,
+        "photo": null,
+        "language": "EN",
+        "status": "A",
+        "warehouse_id": 1,
+        "tenure": 5,
+        "createdBy": null
+    }
+]

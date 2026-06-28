@@ -1,0 +1,23 @@
+@baseUrl = http://192.168.1.6:8001/api
+@token = 1|54TXbTFChy3oV1W5CxjwYDBMuLZcpw70qDYI39X56a54b60b
+
+
+
+PUT {{baseUrl}}/mReceived/status/16?warehouseId=2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+{
+   
+}
+
+###  update
+PUT {{baseUrl}}/mReceived/12
+Authorization: Bearer {{token}}
+Content-Type: application/json
+{
+   "receipttype":"test"
+}
+
+###  get supplier
+GET {{baseUrl}}/suppliers
+Authorization: Bearer {{token}}

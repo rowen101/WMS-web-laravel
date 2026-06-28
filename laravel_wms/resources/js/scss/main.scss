@@ -1,0 +1,11 @@
+@import 'tailwind';
+@import 'icon-fonts/index';
+@import 'custom';
+@import 'dark-mode';
+
+
+
+body {
+  @apply text-regularMedium bg-backgroundPrimary text-textPrimary font-sans;
+}
+

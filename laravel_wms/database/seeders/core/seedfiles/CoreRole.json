@@ -1,0 +1,36 @@
+﻿
+[
+    {
+        "id": 1,
+        "uuid": "",
+        "name": "sysadmin",
+        "description": "System Administrator",
+        "is_active": 1,
+        "createdBy": 0,
+        "updatedBy": null,
+        "created_at": "2022-10-26 17:41:54",
+        "updated_at": "2022-10-26 17:41:54"
+    },
+    {
+        "id": 2,
+        "uuid": "",
+        "name": "admin",
+        "description": "Warehouse Administrator",
+         "is_active": 1,
+        "createdBy": 0,
+        "updatedBy": null,
+        "created_at": "2022-10-26 17:41:54",
+        "updated_at": "2022-10-26 17:41:54"
+    },
+    {
+        "id": 3,
+        "uuid": "",
+        "name": "user",
+        "description": "Standard User",
+        "is_active": 1,
+        "createdBy": 0,
+        "updatedBy": null,
+        "created_at": null,
+        "updated_at": null
+    }
+]

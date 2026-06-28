@@ -1,0 +1,42 @@
+@baseUrl = http://192.168.1.6:8001/api
+@token = 1|54TXbTFChy3oV1W5CxjwYDBMuLZcpw70qDYI39X56a54b60b
+
+### 1. Search Item
+GET {{baseUrl}}/batch/search-item?query=ITM001
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+### 2. Get Item Dates (MFG & Expiry)
+POST {{baseUrl}}/batch/get-item-dates
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "lotno": "03092028",
+    "itemcode": "ITM001"
+}
+
+### 3. Store Batch Info
+POST {{baseUrl}}/batch/store
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "receiptheader_id": 4,
+    "podetail_id": 0,
+    "itemmaster_id": 1,
+    "description": "Plastic Bag PE 5x5 IN -- by Piece",
+    "qtyreceived": 10,
+    "qtyuom": "PIECE",
+    "qtyconfirmed": 10,
+    "lotno": "03092028",
+    "mfgdate": "2028-09-03",
+    "expirydate": "2029-09-03"
+}
+
+
+### 4. Get Batch Info by Label No
+GET {{baseUrl}}/batch/get-batch-info?labelno=BL00000002
+Authorization: Bearer {{token}}
+Content-Type: application/json
+

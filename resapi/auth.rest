@@ -1,0 +1,23 @@
+@baseUrl = http://192.168.1.20:8081/api
+
+### 1. Verify User
+POST {{baseUrl}}/mAuth/verify-user
+Content-Type: application/json
+
+{
+    "usernameOrEmail": "Rowen"
+}
+
+### 2. Login
+POST {{baseUrl}}/mAuth/login
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "password": "123p@ss"
+}
+
+### 3. Get User Details (Requires Token)
+GET {{baseUrl}}/user
+Authorization: Bearer 58|zRAjqrS9Rq3aIaqb0S3ltD219NxgENpiMMSOurmo5359787
+Content-Type: application/json

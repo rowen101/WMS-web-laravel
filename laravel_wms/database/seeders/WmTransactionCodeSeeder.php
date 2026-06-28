@@ -1,0 +1,536 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+
+class WmTransactionCodeSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        $transactionCodes = [
+            [
+                'id' => 4,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'RECEIVING',
+                'description' => 'Receiving Location',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+            ],
+            [
+                'id' => 5,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'SHIPPING',
+                'description' => 'Shipping Location',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 6,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'BULKSTORAGE',
+                'description' => 'Bulk Storage',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 7,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'CASEPICK',
+                'description' => 'Bulk Case Picking',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 8,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'RESTRICTED',
+                'description' => 'Restricted Location',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 9,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'DISCREPANCY',
+                'description' => 'Recon Locatons',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 10,
+                'transaction_name' => 'LOCATION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'DAMAGED',
+                'description' => 'Damage Locations',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 11,
+                'transaction_name' => 'UNIT',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'D',
+                'description' => 'Days',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 12,
+                'transaction_name' => 'UNIT',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'M',
+                'description' => 'Months',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 14,
+                'transaction_name' => 'LOTFORMATDATE',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'E',
+                'description' => 'Expire Date',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 15,
+                'transaction_name' => 'LOTFORMATDATE',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'M',
+                'description' => 'Manufacture Date',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 16,
+                'transaction_name' => 'ITEMBATCHRESTRICTION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'M',
+                'description' => 'Restrict By Same Month Expire',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 17,
+                'transaction_name' => 'ITEMBATCHRESTRICTION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'D',
+                'description' => 'Restrict By Same Date Expire',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 24,
+                'transaction_name' => 'STATUS',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'O',
+                'description' => 'OPEN',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 26,
+                'transaction_name' => 'STATUS',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'C',
+                'description' => 'CLOSED',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 32,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'JAN',
+                'description' => '01',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 38,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'FEB',
+                'description' => '02',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => '',
+                'updatedby' => '',
+                'created_at' => '2023-01-28 11:23:59',
+                
+            ],
+            [
+                'id' => 39,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'MAR',
+                'description' => '03',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 40,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'APR',
+                'description' => '04',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 41,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'MAY',
+                'description' => '05',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 42,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'JUN',
+                'description' => '06',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 43,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'JUL',
+                'description' => '07',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 44,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'AUG',
+                'description' => '08',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 45,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'SEP',
+                'description' => '09',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 46,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'OCT',
+                'description' => '10',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 47,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'NOV',
+                'description' => '11',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 48,
+                'transaction_name' => 'LOTCODE',
+                'transaction_key' => 'MONTH',
+                'identitycode' => 'DEC',
+                'description' => '12',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ],
+            [
+                'id' => 49,
+                'transaction_name' => 'INVENTORY',
+                'transaction_key' => 'STATUS',
+                'identitycode' => 'R',
+                'description' => 'Restricted',
+                'sortorder' => 2,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+               
+            ],
+            [
+                'id' => 50,
+                'transaction_name' => 'INVENTORY',
+                'transaction_key' => 'STATUS',
+                'identitycode' => 'D',
+                'description' => 'Damaged',
+                'sortorder' => 3,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 51,
+                'transaction_name' => 'INVENTORY',
+                'transaction_key' => 'STATUS',
+                'identitycode' => 'G',
+                'description' => 'Good Stock',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 52,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'CODE',
+                'identitycode' => 'PA',
+                'description' => 'Put-away',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 53,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'CODE',
+                'identitycode' => 'ST',
+                'description' => 'Stock Transfer',
+                'sortorder' => 2,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 54,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'CODE',
+                'identitycode' => 'SR',
+                'description' => 'Stock Replenishment',
+                'sortorder' => 3,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 55,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'CODE',
+                'identitycode' => 'SI',
+                'description' => 'Stock Issuance',
+                'sortorder' => 4,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 56,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'CODE',
+                'identitycode' => 'SA',
+                'description' => 'Stock Adjustment',
+                'sortorder' => 5,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => 'system',
+                'created_at' => '2024-07-31 10:56:01'
+            ],
+            [
+                'id' => 57,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'CODE',
+                'identitycode' => 'RR',
+                'description' => 'Receiving',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => '2024-08-10 00:00:00'
+            ],
+            [
+                'id' => 58,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'ABCCODE',
+                'identitycode' => 'F',
+                'description' => 'FAST',
+                'sortorder' => 10,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => null,
+                'created_at' => '2024-07-31 10:56:01',
+                
+            ],
+            [
+                'id' => 59,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'ABCCODE',
+                'identitycode' => 'M',
+                'description' => 'Medium',
+                'sortorder' => 10,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => null,
+                'created_at' => '2024-07-31 10:56:01',
+                
+            ],
+            [
+                'id' => 60,
+                'transaction_name' => 'MOVEMENT',
+                'transaction_key' => 'ABCCODE',
+                'identitycode' => 'S',
+                'description' => 'Slow',
+                'sortorder' => 10,
+                'isactive' => 1,
+                'createdby' => 'system',
+                'updatedby' => null,
+                'created_at' => '2024-07-31 10:56:01',
+                
+            ],
+            [
+                'id' => 61,
+                'transaction_name' => 'ITEMBATCHRESTRICTION',
+                'transaction_key' => 'TYPE',
+                'identitycode' => 'I',
+                'description' => 'Restrict By Same Item',
+                'sortorder' => 1,
+                'isactive' => 1,
+                'createdby' => null,
+                'updatedby' => null,
+                'created_at' => now(),
+                
+            ]
+        ];
+
+        // Clear existing data and insert new data
+        DB::table('wm_transaction_code')->truncate();
+        
+        foreach ($transactionCodes as $code) {
+            DB::table('wm_transaction_code')->insert($code);
+        }
+    }
+}

@@ -1,0 +1,7 @@
+@baseUrl = http://192.168.1.20:8081/api
+@token = 8|Bd9ylJwx9vq5eKn9svrBWvb9fTjQFQ9Ph6oAEhOL472e1b3e
+
+### 1. Search Item
+GET {{baseUrl}}/location/location-id?loccode=A01-01-02
+Authorization: Bearer {{token}}
+Content-Type: application/json
